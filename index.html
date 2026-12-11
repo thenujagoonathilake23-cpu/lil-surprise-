@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sunflowers">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%BB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#fff8df">
+<title>A lil surprise for Hiruki 🌻</title>
+<meta name="claude:search" content="A gentle sunflower-themed surprise page with three options: a tap-to-grow sunflower garden game, a hand-drawn sunflower bouquet with a kind note, and a small song picker that plays tracks through an embedded YouTube player. Soft cream and yellow hand-drawn look, made for phones.">
+<style>
+:root{--cream:#fff9e9;--paper:#fffdf6;--ink:#46513d;--green:#6e8c58;--yellow:#f4c94f;--gold:#e9a92d;--soft:#f6edcf}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(circle at 15% 10%,#fff 0,transparent 30%),linear-gradient(145deg,#fff9e9,#f7f0d9);font-family:Georgia,'Times New Roman',serif;color:var(--ink);overflow-x:hidden}
+button{font:inherit;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+.page{width:min(760px,92vw);margin:auto;padding:34px 0 50px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.kicker{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8a946d}
+h1{font-size:clamp(2.3rem,8vw,4.2rem);font-weight:400;line-height:1.02;margin:14px 0 10px;color:#49553d}
+.sub{font-size:1.05rem;line-height:1.6;color:#777b62;max-width:440px;margin:0 auto 25px}
+.sunflower{width:190px;height:190px;margin:0 auto 20px;filter:drop-shadow(0 8px 7px #8a7a3420)}
+.doodle{fill:none;stroke:#687d4f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.petals{fill:#f6d76b;stroke:#b98a35;stroke-width:1.6;stroke-linejoin:round}
+.center{fill:#8c623c;stroke:#67482f;stroke-width:1.8}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;width:min(560px,100%);margin-top:8px}
+.option{border:1px solid #e8ddb9;background:#fffdf6;border-radius:18px;padding:16px 9px 14px;color:#596349;cursor:pointer;box-shadow:0 5px 16px #786b2910;transition:.2s}
+@media(hover:hover){.option:hover{transform:translateY(-3px);background:#fff8df;border-color:#d8bd6a}}
+.option:active{background:#fff8df;border-color:#d8bd6a}
+.option .emoji{display:block;font-size:25px;margin-bottom:8px}
+.option strong{font:600 14px system-ui,sans-serif}
+.hint{font:12px system-ui,sans-serif;color:#999477;margin-top:22px}
+.panel{display:none;width:100%;margin-top:24px;animation:rise .35s ease}
+.panel.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.back{border:0;background:transparent;color:#8b906e;text-decoration:underline;cursor:pointer;font:13px system-ui,sans-serif;margin:0 0 6px;padding:12px 14px;min-height:44px}
+.card{background:#fffdf7;border:1px solid #eee3c5;border-radius:25px;padding:25px 20px;box-shadow:0 12px 35px #776a2512}
+.card h2{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:400;margin:3px 0 9px}
+.card p{color:#777b62;line-height:1.6;margin:7px auto 15px;max-width:480px}
+.bouquet{width:min(100%,430px);height:auto;margin:0 auto 6px;display:block}
+.note{font-size:1.12rem;line-height:1.8;color:#59634b;max-width:480px;margin:8px auto 5px}
+.signature{font:12px system-ui,sans-serif;letter-spacing:.12em;color:#9a936d;margin-top:15px}
+.gameboard{position:relative;width:min(100%,490px);height:300px;margin:16px auto 12px;border-radius:22px;background:linear-gradient(#eaf2dc 0 55%,#d7e5bd 55%);overflow:hidden;border:1px solid #d5dfbd}
+.gameboard:before{content:"";position:absolute;inset:55% 0 0;background:repeating-linear-gradient(165deg,transparent 0 17px,#b4ca98 18px 19px)}
+.seed{position:absolute;width:58px;height:70px;border:0;background:transparent;cursor:pointer;transform:translate(-50%,-50%);padding:0}
+.seed svg{width:100%;height:100%;overflow:visible}
+.seed:focus-visible{outline:2px solid #6e8c58;border-radius:50%}
+.progress{font:12px system-ui,sans-serif;color:#858b6b}
+.game-message{min-height:25px;font-size:1rem;color:#68774f}
+.song-list{display:grid;gap:9px;margin:16px auto;max-width:440px}
+.song{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff9e9;border:1px solid #eee1bf;border-radius:14px;padding:12px 14px;text-align:left}
+.song span{font:14px system-ui,sans-serif;color:#5d684e}
+.song a{font:12px system-ui,sans-serif;color:#8c7a3c;white-space:nowrap}
+.small a{color:#8c7a3c}
+.small{font:12px/1.6 system-ui,sans-serif;color:#989477;max-width:460px;margin:12px auto 0}
+footer{font:11px system-ui,sans-serif;color:#aaa17c;margin-top:28px}
+.sunflower{animation:gentleSway 5s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes gentleSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.seed svg{animation:seedPop .45s ease both}
+@keyframes seedPop{0%{transform:scale(.15);opacity:0}75%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.seed[data-grown=yes] svg{animation:bloom .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bloom{0%{transform:scale(.12) rotate(-25deg);opacity:0}65%{transform:scale(1.13) rotate(7deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.gameboard:after{content:'✦  ·  ✦';position:absolute;top:12px;right:16px;color:#fff9d9;font-size:18px;letter-spacing:12px;opacity:.8;pointer-events:none}
+.song.active{border-color:#d4b85e;background:#fff4d4;box-shadow:0 0 0 2px #f4e7b9 inset}
+.player-wrap{width:min(100%,460px);margin:16px auto 8px;aspect-ratio:16/9;background:#f4edda;border-radius:16px;overflow:hidden;border:1px solid #e7dcb9}
+.player-wrap iframe{width:100%;height:100%;border:0}
+.song button{border:0;background:#e9d99f;border-radius:22px;padding:10px 18px;min-height:44px;min-width:64px;color:#596349;font:600 12px system-ui,sans-serif;cursor:pointer}
+.song button:active{background:#dfc879}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media(max-width:480px){.menu{gap:7px}.option{padding:14px 5px}.option strong{font-size:12px}.gameboard{height:265px}.card{padding:22px 14px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div id="home">
+    <div class="kicker">a tiny pocket of sunshine</div>
+    <svg class="sunflower" viewBox="0 0 200 200" aria-label="Hand-drawn sunflower doodle">
+      <g transform="translate(100 78)">
+        <g class="petals">
+          <ellipse cy="-43" rx="11" ry="25"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(30)"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(60)"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(90)"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(120)"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(150)"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(180)"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(210)"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(240)"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(270)"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(300)"/><ellipse cy="-43" rx="11" ry="25" transform="rotate(330)"/>
+        </g>
+        <circle r="25" class="center"/><path d="M-12 -4q5 -8 10 0m4 0q5 -8 10 0M-7 10q7 5 14 0" class="doodle" stroke="#e5c27c"/>
+      </g>
+      <path d="M100 104q-6 42 0 75m0 -38q-24 -24 -38 -7q10 25 38 19m0 -1q22 -26 39 -13q-9 25 -39 26" class="doodle"/>
+      <path d="M62 137q15 -9 32 5m14 9q16 -15 29 -10" class="doodle" opacity=".65"/>
+    </svg>
+    <h1>A lil surprise<br>for Hiruki</h1>
+    <p class="sub">Just a small something to make your day feel a little lighter. No occasion needed. 🌻</p>
+    <div class="menu">
+      <button class="option" onclick="showPanel('game')"><span class="emoji">🌱</span><strong>Game</strong></button>
+      <button class="option" onclick="showPanel('surprise')"><span class="emoji">🌻</span><strong>Surprise</strong></button>
+      <button class="option" onclick="showPanel('songs')"><span class="emoji">♫</span><strong>Change Song</strong></button>
+    </div>
+    <div class="hint">Pick whichever feels right. There's no rush.</div>
+  </div>
+
+  <section id="game" class="panel">
+    <button class="back" onclick="goHome()">← back</button>
+    <div class="card">
+      <div class="kicker">a little garden break</div>
+      <h2>Grow a tiny garden</h2>
+      <p>Tap the little patches of soil and watch sunflowers grow. No timer, no score to worry about — just a few seconds of sunshine.</p>
+      <div class="gameboard" id="gameboard" aria-label="Tap the soil patches to grow sunflowers"></div>
+      <div class="progress" id="progress">0 of 6 sunflowers grown</div>
+      <div class="game-message" id="gameMessage">Let's grow something lovely.</div>
+      <button class="option" style="margin-top:8px;padding:11px 18px" onclick="resetGarden()">Start again</button>
+    </div>
+  </section>
+
+  <section id="surprise" class="panel">
+    <button class="back" onclick="goHome()">← back</button>
+    <div class="card">
+      <div class="kicker">picked just for you</div>
+      <h2>A little bunch of sunshine</h2>
+      <svg class="bouquet" viewBox="0 0 430 350" role="img" aria-label="Hand-drawn bouquet of sunflowers">
+        <defs><linearGradient id="wrap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3e8c9"/><stop offset="1" stop-color="#e4d5ad"/></linearGradient></defs>
+        <g fill="none" stroke="#71865a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M215 175Q185 245 145 285M215 175Q205 240 205 294M215 175Q250 235 273 288M215 175Q160 225 118 264M215 175Q275 220 310 260"/>
+          <path d="M178 226q-32 -23 -48 -5q18 31 48 5m44 17q32 -26 48 -8q-14 30 -48 8m-76 8q-29 -18 -44 0q19 25 44 0m132 -1q31 -18 44 1q-21 23 -44 -1"/>
+        </g>
+        <g transform="translate(145 92) scale(.82)">
+          <g class="petals"><ellipse cy="-42" rx="10" ry="23"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(30)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(60)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(90)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(120)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(150)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(180)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(210)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(240)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(270)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(300)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(330)"/></g><circle r="23" class="center"/>
+        </g>
+        <g transform="translate(215 62) scale(1.03)">
+          <g class="petals"><ellipse cy="-42" rx="10" ry="23"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(30)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(60)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(90)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(120)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(150)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(180)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(210)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(240)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(270)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(300)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(330)"/></g><circle r="23" class="center"/>
+        </g>
+        <g transform="translate(285 105) scale(.78)">
+          <g class="petals"><ellipse cy="-42" rx="10" ry="23"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(30)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(60)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(90)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(120)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(150)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(180)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(210)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(240)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(270)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(300)"/><ellipse cy="-42" rx="10" ry="23" transform="rotate(330)"/></g><circle r="23" class="center"/>
+        </g>
+        <path d="M108 242Q215 268 326 236L289 330Q215 352 145 326Z" fill="url(#wrap)" stroke="#b6a47a" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M108 242Q215 283 326 236M145 326Q210 301 289 330" fill="none" stroke="#c5b58e" stroke-width="2"/>
+        <path d="M204 292q-18 22 -34 5q13 -25 34 -5m0 0q22 -23 39 -5q-18 24 -39 5" fill="#e8c76a" stroke="#b48c45" stroke-width="2"/>
+        <path d="M203 291q-3 19 2 30" fill="none" stroke="#b48c45" stroke-width="2"/>
+      </svg>
+      <p class="note">Whenever the world feels heavy, or whenever you need someone to talk to, I’m always here for you. You don’t have to figure everything out alone. Take your time. 🌻</p>
+      <div class="signature">A LITTLE REMINDER, THAT'S ALL</div>
+    </div>
+  </section>
+
+  <section id="songs" class="panel">
+    <button class="back" onclick="goHome()">← back</button>
+    <div class="card">
+      <div class="kicker">a softer soundtrack</div>
+      <h2>Pick a little sunshine</h2>
+      <p>Choose a gentle song with vocals. Tap a title to play it right here.</p>
+      <div class="song-list" id="songList">
+        <div class="song active"><span>Here Comes the Sun — The Beatles</span><button onclick="playSong(0)">Play</button></div>
+        <div class="song"><span>Put Your Records On — Corinne Bailey Rae</span><button onclick="playSong(1)">Play</button></div>
+        <div class="song"><span>Count on Me — Bruno Mars</span><button onclick="playSong(2)">Play</button></div>
+      </div>
+      <div class="player-wrap"><iframe id="musicPlayer" data-src="https://www.youtube-nocookie.com/embed/GKdl-GCsNJ0?playsinline=1&rel=0" title="Selected song" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="small">The songs are streamed by YouTube, not stored in this website. Tap Play to start or change tracks. Your browser may open the video player with its usual controls or ads.</p>
+      <p class="small">Song not playing? <a id="ytLink" href="https://www.youtube.com/watch?v=GKdl-GCsNJ0" target="_blank" rel="noopener">Open it on YouTube</a></p>
+    </div>
+  </section>
+  <footer>made with a little sunshine 🌻</footer>
+</main>
+<script>
+const panels=['game','surprise','songs'];
+function showPanel(id){document.getElementById('home').style.display='none';panels.forEach(p=>document.getElementById(p).classList.toggle('show',p===id));if(id==='game'&&!document.querySelector('.seed'))resetGarden();if(id==='songs'){const pl=document.getElementById('musicPlayer');if(!pl.getAttribute('src'))pl.src=pl.dataset.src;}window.scrollTo({top:0,behavior:'smooth'});}
+function goHome(){panels.forEach(p=>document.getElementById(p).classList.remove('show'));document.getElementById('home').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+const spots=[{x:14,y:72},{x:32,y:57},{x:49,y:75},{x:67,y:59},{x:84,y:73},{x:50,y:40}];
+let grown=0;
+function flowerSVG(){return `<svg viewBox="0 0 60 70"><path d="M30 36Q27 53 30 67" fill="none" stroke="#63834d" stroke-width="3" stroke-linecap="round"/><path d="M29 54q-14 -12 -20 -2q9 13 20 2m2 4q13 -13 21 -4q-9 14 -21 4" fill="#8eaa70" stroke="#63834d" stroke-width="1.5"/><g transform="translate(30 22)" fill="#f3ce58" stroke="#b88c39" stroke-width="1"><ellipse cy="-12" rx="4.5" ry="10"/><ellipse cy="-12" rx="4.5" ry="10" transform="rotate(45)"/><ellipse cy="-12" rx="4.5" ry="10" transform="rotate(90)"/><ellipse cy="-12" rx="4.5" ry="10" transform="rotate(135)"/><ellipse cy="-12" rx="4.5" ry="10" transform="rotate(180)"/><ellipse cy="-12" rx="4.5" ry="10" transform="rotate(225)"/><ellipse cy="-12" rx="4.5" ry="10" transform="rotate(270)"/><ellipse cy="-12" rx="4.5" ry="10" transform="rotate(315)"/></g><circle cx="30" cy="22" r="7" fill="#8a603b" stroke="#65452d" stroke-width="1.5"/></svg>`}
+function resetGarden(){grown=0;const board=document.getElementById('gameboard');board.innerHTML='';spots.forEach((s,i)=>{const b=document.createElement('button');b.className='seed';b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label','Grow sunflower '+(i+1));b.innerHTML='<svg viewBox="0 0 60 70"><path d="M30 30v20" stroke="#8a9b6d" stroke-width="3" stroke-linecap="round"/><path d="M30 44q-11 -9 -16 0q8 10 16 0" fill="#a9bb85" stroke="#708c58" stroke-width="1.5"/><ellipse cx="30" cy="53" rx="12" ry="4" fill="#9c8052"/></svg>';b.onclick=()=>grow(b);board.appendChild(b);});document.getElementById('progress').textContent='0 of 6 sunflowers grown';document.getElementById('gameMessage').textContent="Let's grow something lovely."}
+const tracks=[
+  {id:'GKdl-GCsNJ0',title:'Here Comes the Sun — The Beatles'},
+  {id:'oWQl00LWEwE',title:'Put Your Records On — Corinne Bailey Rae'},
+  {id:'Yc6T9iY9SOU',title:'Count on Me — Bruno Mars'}
+];
+function playSong(index){const player=document.getElementById('musicPlayer');document.getElementById('ytLink').href='https://www.youtube.com/watch?v='+tracks[index].id;player.src='https://www.youtube-nocookie.com/embed/'+tracks[index].id+'?autoplay=1&playsinline=1&rel=0';document.querySelectorAll('#songList .song').forEach((el,i)=>el.classList.toggle('active',i===index));}
+function grow(button){if(button.dataset.grown)return;button.dataset.grown='yes';button.innerHTML=flowerSVG();grown++;document.getElementById('progress').textContent=grown+' of 6 sunflowers grown';const msgs=['A little sunshine, just for you.','One small thing at a time.','Look at your garden growing.','You deserve a peaceful moment.','Nearly a whole little field!'];document.getElementById('gameMessage').textContent=grown===6?'You made a whole little sunflower garden. Hope it brightened your day. 🌻':msgs[Math.min(grown-1,msgs.length-1)];}
+</script>
+</body>
+</html>
